@@ -1,0 +1,23 @@
+name: CI pipeline guard
+
+on:
+  push:
+    paths:
+      - "ci/**"
+      - ".github/workflows/**"
+      - "eas.json"
+      - "app.json"
+  pull_request:
+    paths:
+      - "ci/**"
+      - ".github/workflows/**"
+      - "eas.json"
+      - "app.json"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier alignement pipeline
+        run: bash ci/verify-testflight-pipeline.sh

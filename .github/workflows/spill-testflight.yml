@@ -1,0 +1,100 @@
+# Build iOS via EAS (cloud) + soumission TestFlight — sans Mac local.
+# Même secrets ASC que Panium / SleepLab / TrajOc.
+
+name: Spill TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      submit_testflight:
+        description: "Soumettre à TestFlight après le build EAS"
+        type: boolean
+        default: true
+
+concurrency:
+  group: spill-testflight-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  eas-build-submit:
+    name: EAS Build + TestFlight
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Préparer scripts CI (LF)
+        run: |
+          for f in ci/*.sh; do
+            [ -f "$f" ] || continue
+            tr -d '\r' < "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+          done
+
+      - name: Vérifier le pipeline
+        run: bash ci/verify-testflight-pipeline.sh
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Setup EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+          packager: npm
+
+      - name: Vérifier les secrets
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Secret EXPO_TOKEN manquant — voir docs/TESTFLIGHT.md"
+            exit 1
+          fi
+          if [ "${{ github.event.inputs.submit_testflight }}" != "false" ]; then
+            for s in ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY; do
+              eval "val=\$$s"
+              if [ -z "$val" ]; then
+                echo "::error::Secret $s manquant pour TestFlight"
+                exit 1
+              fi
+            done
+          fi
+
+      - name: Build iOS (EAS production)
+        run: eas build --platform ios --profile production --non-interactive --wait
+
+      - name: Préparer clé API App Store Connect
+        if: ${{ github.event.inputs.submit_testflight != 'false' }}
+        env:
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: printf '%s\n' "$ASC_PRIVATE_KEY" > asc-api-key.p8
+
+      - name: Soumettre à TestFlight
+        if: ${{ github.event.inputs.submit_testflight != 'false' }}
+        run: |
+          eas submit --platform ios --latest --non-interactive \
+            --asc-api-key-path asc-api-key.p8 \
+            --asc-api-key-id "${{ secrets.ASC_KEY_ID }}" \
+            --asc-api-key-issuer-id "${{ secrets.ASC_ISSUER_ID }}"
+
+      - name: Résumé
+        if: always()
+        run: |
+          echo "## Spill — build EAS iOS" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ github.event.inputs.submit_testflight }}" != "false" ]; then
+            echo "TestFlight : voir [App Store Connect](https://appstoreconnect.apple.com/apps) → **Spill** → onglet **TestFlight** (5–30 min)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Soumission TestFlight ignorée (build EAS seulement)." >> "$GITHUB_STEP_SUMMARY"
+          fi
