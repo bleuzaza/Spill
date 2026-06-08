@@ -1,0 +1,29 @@
+# Crée le repo GitHub PrpleRat/Spill (si besoin) et pousse main.
+# Prérequis : gh auth login (une fois)
+
+$ErrorActionPreference = "Stop"
+$env:Path = "C:\Program Files\Git\cmd;C:\Program Files\Git\bin;C:\Program Files\GitHub CLI;" + $env:Path
+$Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+Set-Location $Root
+
+gh auth status *> $null
+if ($LASTEXITCODE -ne 0) {
+  Write-Host "Connexion GitHub requise. Lance :" -ForegroundColor Yellow
+  Write-Host "  gh auth login"
+  exit 1
+}
+
+$remote = git remote get-url origin 2>$null
+if (-not $remote) {
+  Write-Host "Creation du repo GitHub PrpleRat/Spill..." -ForegroundColor Cyan
+  gh repo create PrpleRat/Spill --public --source . --remote origin --description "Spill — décharge mentale (Expo iOS TestFlight)"
+  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+} else {
+  Write-Host "Remote existant: $remote"
+}
+
+git push -u origin main
+if ($LASTEXITCODE -eq 0) {
+  Write-Host ""
+  Write-Host "OK — repo: https://github.com/PrpleRat/Spill" -ForegroundColor Green
+}
