@@ -6,7 +6,7 @@ Guide pas à pas depuis **Windows**, pour TestFlight via GitHub Actions + EAS (c
 
 - Compte **Apple Developer Program** (99 €/an)
 - Accès [App Store Connect](https://appstoreconnect.apple.com)
-- Repo GitHub **Spill** : `https://github.com/PrpleRat/Spill`
+- Repo GitHub **Spill** : `https://github.com/bleuzaza/Spill`
 - Compte [expo.dev](https://expo.dev) (gratuit pour builds limités)
 
 ---
@@ -46,7 +46,7 @@ Guide pas à pas depuis **Windows**, pour TestFlight via GitHub Actions + EAS (c
 
 ## Étape 4 — Secrets GitHub
 
-Repo **PrpleRat/Spill** → **Settings** → **Secrets and variables** → **Actions**
+Repo **bleuzaza/Spill** → **Settings** → **Secrets and variables** → **Actions**
 
 | Secret | Valeur |
 |--------|--------|

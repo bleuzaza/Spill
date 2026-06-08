@@ -41,6 +41,8 @@ git add app.json && git commit -m "Configure EAS project" && git push
 
 ## TestFlight
 
+Repo : [github.com/bleuzaza/Spill](https://github.com/bleuzaza/Spill)
+
 Voir [docs/TESTFLIGHT.md](docs/TESTFLIGHT.md) et [docs/APPLE-DEVELOPER-SETUP.md](docs/APPLE-DEVELOPER-SETUP.md).
 
 1. Créer l'app `com.cashthetrain.spill` sur Apple Developer
