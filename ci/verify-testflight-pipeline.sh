@@ -9,7 +9,7 @@ required=(
   eas.json
   package.json
   package-lock.json
-  .github/workflows/spill-testflight.yml
+  .github/workflows/settle-testflight.yml
 )
 
 for f in "${required[@]}"; do
@@ -24,9 +24,9 @@ if grep -q 'REPLACE_AFTER_EAS_INIT' app.json; then
 fi
 
 bundle_id="$(node -pe "JSON.parse(require('fs').readFileSync('app.json','utf8')).expo.ios.bundleIdentifier")"
-if [ "$bundle_id" != "com.cashthetrain.spill" ]; then
+if [ "$bundle_id" != "com.cashthetrain.settle" ]; then
   echo "Bundle ID inattendu: $bundle_id"
   exit 1
 fi
 
-echo "Pipeline Spill TestFlight OK (bundle $bundle_id)"
+echo "Pipeline Settle TestFlight OK (bundle $bundle_id)"

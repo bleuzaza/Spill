@@ -11,7 +11,7 @@ export interface Entry {
   source: "text" | "voice";
 }
 
-const KEY = "spill_entries";
+const KEY = "settle_entries";
 
 function uuid(): string {
   return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {

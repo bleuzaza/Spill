@@ -1,11 +1,11 @@
-# Spill — installation outils Windows (D:\APPSTORE\Spill)
+# Settle — installation outils Windows (D:\APPSTORE\Spill)
 # Exécuter : powershell -ExecutionPolicy Bypass -File .\scripts\setup-windows.ps1
 
 $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 
 Write-Host ""
-Write-Host "=== Spill — setup Windows ===" -ForegroundColor Cyan
+Write-Host "=== Settle — setup Windows ===" -ForegroundColor Cyan
 Write-Host "Dossier: $Root"
 Write-Host ""
 

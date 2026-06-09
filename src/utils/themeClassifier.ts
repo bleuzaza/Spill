@@ -8,7 +8,7 @@ type ThemeCategory = {
   boost?: (normalized: string) => number;
 };
 
-/** Catégories Décharge Mentale + thèmes créatifs Spill. */
+/** Catégories Décharge Mentale + thèmes créatifs Settle. */
 const CATEGORIES: ThemeCategory[] = [
   {
     theme: "Paperasse",

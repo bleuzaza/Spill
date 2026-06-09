@@ -1,4 +1,4 @@
-# Spill — Créer l'app sur Apple Developer
+# Settle — Créer l'app sur Apple Developer
 
 Guide pas à pas depuis **Windows**, pour TestFlight via GitHub Actions + EAS (comme Panium).
 
@@ -6,7 +6,7 @@ Guide pas à pas depuis **Windows**, pour TestFlight via GitHub Actions + EAS (c
 
 - Compte **Apple Developer Program** (99 €/an)
 - Accès [App Store Connect](https://appstoreconnect.apple.com)
-- Repo GitHub **Spill** : `https://github.com/bleuzaza/Spill`
+- Repo GitHub **Settle** : `https://github.com/bleuzaza/Spill` *(à renommer en `Settle` sur GitHub)*
 - Compte [expo.dev](https://expo.dev) (gratuit pour builds limités)
 
 ---
@@ -15,8 +15,8 @@ Guide pas à pas depuis **Windows**, pour TestFlight via GitHub Actions + EAS (c
 
 1. [Identifiers](https://developer.apple.com/account/resources/identifiers/list) → **+**
 2. **App IDs** → **App**
-3. Description : `Spill`
-4. Bundle ID : **Explicit** → `com.cashthetrain.spill`
+3. Description : `Settle`
+4. Bundle ID : **Explicit** → `com.cashthetrain.settle`
 5. Capabilities recommandées :
    - Aucune case obligatoire dans le portail (le plugin Expo ajoute micro + speech dans le build)
 6. **Register**
@@ -27,10 +27,10 @@ Guide pas à pas depuis **Windows**, pour TestFlight via GitHub Actions + EAS (c
 
 1. [Apps](https://appstoreconnect.apple.com/apps) → **+** → **New App**
 2. Plateforme : **iOS**
-3. Name : `Spill`
+3. Name : `Settle`
 4. Language : French
-5. Bundle ID : `com.cashthetrain.spill`
-6. SKU : `spill-ios`
+5. Bundle ID : `com.cashthetrain.settle`
+6. SKU : `settle-ios`
 7. **Create**
 
 ---
@@ -38,9 +38,10 @@ Guide pas à pas depuis **Windows**, pour TestFlight via GitHub Actions + EAS (c
 ## Étape 3 — Clé API (CI)
 
 1. **Users and Access** → **Integrations** → **App Store Connect API**
-2. Générer une clé (ou réutiliser celle de Panium)
-3. Télécharger le `.p8` (une seule fois)
-4. Noter **Key ID** et **Issuer ID**
+2. **+** → nom : `Settle CI` (ou réutiliser la clé Panium)
+3. Accès : **App Manager** minimum
+4. Télécharger le `.p8` (une seule fois)
+5. Noter **Key ID** et **Issuer ID**
 
 ---
 
@@ -50,7 +51,7 @@ Repo **bleuzaza/Spill** → **Settings** → **Secrets and variables** → **Act
 
 | Secret | Valeur |
 |--------|--------|
-| `EXPO_TOKEN` | Token expo.dev |
+| `EXPO_TOKEN` | Token expo.dev (projet Settle) |
 | `ASC_KEY_ID` | Key ID |
 | `ASC_ISSUER_ID` | Issuer ID |
 | `ASC_PRIVATE_KEY` | Contenu complet du `.p8` |
@@ -61,7 +62,7 @@ Repo **bleuzaza/Spill** → **Settings** → **Secrets and variables** → **Act
 
 ```powershell
 cd D:\APPSTORE\Spill
-.\scripts\setup-windows.ps1
+npm install
 npx eas login
 npm run eas:init
 git add app.json
@@ -71,14 +72,14 @@ git push
 
 ---
 
-## Étape 6 — Première build TestFlight
+## Étape 6 — Premier build TestFlight
 
-1. GitHub → **Actions** → **Spill TestFlight** → **Run workflow**
+1. GitHub → **Actions** → **Settle TestFlight** → **Run workflow**
 2. Si EAS demande les credentials Apple au premier build, suis les instructions dans les logs ou lance `npx eas credentials -p ios` en local
-3. TestFlight sur iPhone → installer → **la dictée vocale fonctionne**
+3. App Store Connect → **TestFlight** → attendre **Ready to test**
 
 ---
 
-## Team ID
+## Politique de confidentialité
 
-Équipe Apple utilisée (même que Panium) : **`4N92TKQ397`**
+Héberger `docs/privacy-policy.html` (GitHub Pages ou URL publique) et renseigner l'URL dans App Store Connect.

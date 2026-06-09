@@ -137,7 +137,7 @@ export function HomeScreen({ style, onSaved }: Props) {
     <ScreenFrame style={[styles.screen, style]}>
       <View style={styles.content}>
         <View style={styles.titleZone}>
-          <Text style={styles.title}>spill</Text>
+          <Text style={styles.title}>settle</Text>
         </View>
 
         <View style={styles.squareRow}>
@@ -155,7 +155,7 @@ export function HomeScreen({ style, onSaved }: Props) {
                   clearError();
                   setText(t);
                 }}
-                placeholder="ce qui tourne en tête…"
+                placeholder="dépose une pensée…"
                 placeholderTextColor="rgba(255,255,255,0.15)"
                 selectionColor={colors.accent}
                 style={styles.input}

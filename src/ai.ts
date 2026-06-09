@@ -96,7 +96,7 @@ async function classifyEntryWithApi(text: string): Promise<ClassificationResult 
       model: "claude-sonnet-4-20250514",
       max_tokens: 120,
       system:
-        "Tu classes des pensées pour l'app Spill. Réponds UNIQUEMENT en JSON valide, sans markdown.",
+        "Tu classes des pensées pour l'app Settle. Réponds UNIQUEMENT en JSON valide, sans markdown.",
       messages: [
         {
           role: "user",

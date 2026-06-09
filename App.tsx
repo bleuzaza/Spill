@@ -1,4 +1,3 @@
-import { InstrumentSerif_400Regular_Italic } from "@expo-google-fonts/instrument-serif";
 import { useFonts } from "expo-font";
 import { StatusBar } from "expo-status-bar";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -22,7 +21,7 @@ const SCREEN_WIDTH = Dimensions.get("window").width;
 
 export default function App() {
   const [fontsLoaded] = useFonts({
-    InstrumentSerif_400Regular_Italic,
+    Smirnoft: require("./smirnoft/Smirnoft.ttf"),
     Coolvetica: require("./coolvetica/Coolvetica Rg.otf"),
   });
   const scrollRef = useRef<ScrollView>(null);

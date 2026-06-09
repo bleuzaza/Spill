@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Spill",
-    "slug": "spill",
+    "name": "Settle",
+    "slug": "settle",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "scheme": "spill",
+    "scheme": "settle",
     "ios": {
-      "bundleIdentifier": "com.cashthetrain.spill",
+      "bundleIdentifier": "com.cashthetrain.settle",
       "buildNumber": "1",
       "supportsTablet": true,
       "infoPlist": {
@@ -17,7 +17,7 @@
       }
     },
     "android": {
-      "package": "com.cashthetrain.spill",
+      "package": "com.cashthetrain.settle",
       "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#0D0D0D",
@@ -35,8 +35,8 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Spill utilise le micro pour la dictée vocale.",
-          "speechRecognitionPermission": "Spill transcrit ta voix en texte."
+          "microphonePermission": "Settle utilise le micro pour la dictée vocale.",
+          "speechRecognitionPermission": "Settle transcrit ta voix en texte."
         }
       ]
     ],

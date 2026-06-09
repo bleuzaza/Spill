@@ -21,8 +21,8 @@ export const colors = {
 } as const;
 
 export const fonts = {
-  /** Titres d’écran uniquement (spill, Notes, Agenda). */
-  title: "InstrumentSerif_400Regular_Italic",
+  /** Titres d’écran uniquement (settle, Notes, Agenda). */
+  title: "Smirnoft",
   /** Tout le texte sauf les titres d’écran. */
   body: "Coolvetica",
 } as const;

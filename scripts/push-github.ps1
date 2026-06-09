@@ -1,4 +1,4 @@
-# Crée le repo GitHub PrpleRat/Spill (si besoin) et pousse main.
+# Crée le repo GitHub bleuzaza/Settle (si besoin) et pousse main.
 # Prérequis : gh auth login (une fois)
 
 $ErrorActionPreference = "Stop"
@@ -15,8 +15,8 @@ if ($LASTEXITCODE -ne 0) {
 
 $remote = git remote get-url origin 2>$null
 if (-not $remote) {
-  Write-Host "Creation du repo GitHub bleuzaza/Spill..." -ForegroundColor Cyan
-  gh repo create bleuzaza/Spill --public --source . --remote origin --description "Spill — décharge mentale (Expo iOS TestFlight)"
+  Write-Host "Creation du repo GitHub bleuzaza/Settle..." -ForegroundColor Cyan
+  gh repo create bleuzaza/Settle --public --source . --remote origin --description "Settle — décharge mentale (Expo iOS TestFlight)"
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 } else {
   Write-Host "Remote existant: $remote"
@@ -25,5 +25,5 @@ if (-not $remote) {
 git push -u origin main
 if ($LASTEXITCODE -eq 0) {
   Write-Host ""
-  Write-Host "OK — repo: https://github.com/bleuzaza/Spill" -ForegroundColor Green
+  Write-Host "OK — repo: https://github.com/bleuzaza/Spill (renommer en Settle sur GitHub si besoin)" -ForegroundColor Green
 }

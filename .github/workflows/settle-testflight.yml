@@ -1,7 +1,7 @@
 # Build iOS via EAS (cloud) + soumission TestFlight — sans Mac local.
 # Même secrets ASC que Panium / SleepLab / TrajOc.
 
-name: Spill TestFlight
+name: Settle TestFlight
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ on:
         default: true
 
 concurrency:
-  group: spill-testflight-${{ github.ref }}
+  group: settle-testflight-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -92,9 +92,9 @@ jobs:
       - name: Résumé
         if: always()
         run: |
-          echo "## Spill — build EAS iOS" >> "$GITHUB_STEP_SUMMARY"
+          echo "## Settle — build EAS iOS" >> "$GITHUB_STEP_SUMMARY"
           if [ "${{ github.event.inputs.submit_testflight }}" != "false" ]; then
-            echo "TestFlight : voir [App Store Connect](https://appstoreconnect.apple.com/apps) → **Spill** → onglet **TestFlight** (5–30 min)." >> "$GITHUB_STEP_SUMMARY"
+            echo "TestFlight : voir [App Store Connect](https://appstoreconnect.apple.com/apps) → **Settle** → onglet **TestFlight** (5–30 min)." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "Soumission TestFlight ignorée (build EAS seulement)." >> "$GITHUB_STEP_SUMMARY"
           fi
